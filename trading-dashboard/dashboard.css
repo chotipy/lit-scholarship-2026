@@ -1,0 +1,219 @@
+:root {
+    --background: #45062e;
+    --card: #5a0643;
+    --text: #ffe8d4;
+    --text-secondary: #ebd2be;
+    --accent: #e5a4cb;
+    --border: rgba(229, 164, 203, 0.3);
+    --positive: #8ee6b0;
+    --negative: #ffb3a7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--background);
+}
+
+.header,
+main,
+.footer {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-content: start;
+}
+
+h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.header p,
+.hint,
+.footer {
+    color: var(--text-secondary);
+}
+
+.hint,
+.footer {
+    font-size: 15px;
+}
+
+.add-form {
+    margin-top: 12px;
+}
+
+.add-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-row {
+    display: flex;
+    gap: 8px;
+    max-width: 480px;
+    margin-bottom: 8px;
+}
+
+input,
+button {
+    min-height: 44px;
+    font: inherit;
+    border-radius: 12px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 16px;
+    color: var(--text);
+    background-color: var(--card);
+    border: 2px solid var(--accent);
+    text-transform: uppercase;
+}
+
+input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+button {
+    padding: 8px 20px;
+    font-weight: 600;
+    color: var(--background);
+    background-color: var(--accent);
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
+.message {
+    min-height: 26px;
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--positive);
+}
+
+.message.error {
+    color: var(--negative);
+}
+
+.watchlist-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin-bottom: 12px;
+}
+
+.stock-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.stock-card {
+    padding: 20px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.stock-card h3 {
+    font-size: 17px;
+}
+
+.price {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.change {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.positive {
+    color: var(--positive);
+}
+
+.negative {
+    color: var(--negative);
+}
+
+.remove-button {
+    margin-top: 12px;
+    color: var(--text);
+    background-color: transparent;
+    border: 1px solid var(--accent);
+}
+
+.empty {
+    grid-column: 1 / -1;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    border: 2px dashed var(--border);
+    border-radius: 20px;
+}
+
+@media (min-width: 560px) {
+    .stock-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 840px) {
+    h1 {
+        font-size: 40px;
+    }
+
+    .stock-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
